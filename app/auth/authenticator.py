@@ -5,6 +5,7 @@ No user creation, just read and validate.
 
 import pandas as pd
 import streamlit as st
+from app.logger import logging
 
 
 def load_users_from_excel(excel_path):
@@ -31,6 +32,7 @@ def load_users_from_excel(excel_path):
             username = str(row['username']).strip().lower()
             password = str(row['password']).strip()
             users[username] = password
+            logging.info("Get the username and passwword from Excel File")
         
         return users
         

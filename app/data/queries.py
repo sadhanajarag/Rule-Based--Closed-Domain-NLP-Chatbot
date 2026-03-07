@@ -4,6 +4,7 @@ spaCy ONLY for description searches - everything else is simple/exact matching.
 """
 
 import pandas as pd
+from app.logger import logging
 
 # Try to import vocabulary builder (for descriptions only)
 try:
@@ -19,14 +20,18 @@ except ImportError:
 # ============================================================================
 
 def search_by_supplier_and_site(df, supplier, site):
+    
     """Search by supplier and site (dropdown - exact match)."""
+
     if df.empty:
         return pd.DataFrame()
     return df[(df["SUPPLIER_NAME"] == supplier) & (df["SUPPLIER_SITE"] == site)]
 
 
 def search_by_part_number(df, part_number):
+
     """Search by supplier part number (simple string match)."""
+
     if df.empty or "ITEM_NUMBER" not in df.columns:
         return pd.DataFrame()
     
@@ -39,7 +44,9 @@ def search_by_part_number(df, part_number):
 # ============================================================================
 
 def search_by_po_number(df, po_number):
+
     """Search by PO number (simple string match)."""
+
     if df.empty or "PO_NUMBER" not in df.columns:
         return pd.DataFrame()
     
@@ -48,7 +55,9 @@ def search_by_po_number(df, po_number):
 
 
 def search_by_requisition(df, req_number):
+
     """Search by requisition number (simple string match)."""
+
     if df.empty or "REQUISITION_NUMBER" not in df.columns:
         return pd.DataFrame()
     
@@ -61,7 +70,9 @@ def search_by_requisition(df, req_number):
 # ============================================================================
 
 def search_by_item_number(df, item_number):
+
     """Search by item number (simple string match)."""
+
     if df.empty or "Item" not in df.columns:
         return pd.DataFrame()
     
@@ -70,7 +81,9 @@ def search_by_item_number(df, item_number):
 
 
 def search_by_category(df, category):
+
     """Search by sourcing category (simple exact match from dropdown)."""
+
     if df.empty or "Sourcing_Category" not in df.columns:
         return pd.DataFrame()
     
@@ -79,6 +92,7 @@ def search_by_category(df, category):
 
 
 def search_by_description(df, description):
+
     """
     Search by description - USES spaCy NLP for intelligent matching!
     This is the ONLY function that uses spaCy.
@@ -141,7 +155,6 @@ def search_stock_by_description(df, description):
         try:
             print("🧠 Using spaCy NLP for stock description search...")
             vocab_builder = get_vocab_builder()
-            # Temporarily rename column for vocab builder
             df_temp = df.rename(columns={"ITEM_DESCRIPTION": "DESCRIPTION"})
             result = vocab_builder.search_by_description(df_temp, description, threshold=60)
             return df.loc[result.index] if not result.empty else pd.DataFrame()

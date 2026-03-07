@@ -7,6 +7,7 @@ import spacy
 from rapidfuzz import fuzz, process
 import pandas as pd
 from collections import Counter
+from app.logger import logging
 
 
 class VocabularyBuilder:
@@ -42,6 +43,7 @@ class VocabularyBuilder:
         """
         print("🔨 Building vocabulary from descriptions...")
         
+        
         for desc in descriptions:
             if pd.isna(desc):
                 continue
@@ -75,6 +77,7 @@ class VocabularyBuilder:
         print(f"   - Specifications: {len(self.vocabulary['specifications'])}")
         print(f"   - Common Terms: {len(self.vocabulary['common_terms'])}")
         #print(self.vocabulary['part_types'])
+         
         return self.vocabulary
     
   
@@ -197,5 +200,7 @@ def get_vocab_builder():
     """Get or create singleton vocabulary builder."""
     global _vocab_builder
     if _vocab_builder is None:
+        logging.info("Started : Vocabolary Building")
         _vocab_builder = VocabularyBuilder()
+        logging.info("End : Vocabolary Creation")
     return _vocab_builder

@@ -7,6 +7,7 @@ import streamlit as st
 from app.logic.states import ChatState
 from app.data.loader import load_data
 from app.data import queries
+from app.logger import logging
 from app.auth.authenticator import load_users_from_excel, authenticate
 
 # Import flow modules
@@ -33,7 +34,7 @@ if "state" not in st.session_state:
     st.session_state.authenticated = False
     st.session_state.username = None
     st.session_state.state = ChatState.LOGIN
-
+    logging.info ("Login State Initiated")
 
 # ============================================================================
 # LOGIN SCREEN
@@ -151,12 +152,15 @@ elif st.session_state.authenticated:
     # FLOW 1: SUPPLIER
     # ========================================================================
     elif st.session_state.state == ChatState.SUPPLIER_SEARCH_METHOD:
+        logging.info("Method supplier_search_method initiated")
         flow_supplier.supplier_search_method()
     
     elif st.session_state.state == ChatState.SEARCH_BY_SITE:
+        logging.info("Method search_by_supplier_site initiated")
         flow_supplier.search_by_supplier_site(purchase_df)
     
     elif st.session_state.state == ChatState.SEARCH_BY_PART:
+        logging.info("Method search_by_part_number initiated")
         flow_supplier.search_by_part_number(purchase_df)
     
     
@@ -164,12 +168,15 @@ elif st.session_state.authenticated:
     # FLOW 2: PURCHASE ORDER
     # ========================================================================
     elif st.session_state.state == ChatState.PO_SEARCH_METHOD:
+        logging.info("Method search_by_requisition initiated")
         flow_purchase.po_search_method()
     
     elif st.session_state.state == ChatState.SEARCH_BY_PO:
+        logging.info("Method search_by_requisition initiated")
         flow_purchase.search_by_po(purchase_df)
     
     elif st.session_state.state == ChatState.SEARCH_BY_REQUISITION:
+        logging.info("Method search_by_requisition initiated")
         flow_purchase.search_by_requisition(purchase_df)
     
     
@@ -177,15 +184,19 @@ elif st.session_state.authenticated:
     # FLOW 3: ITEM (spaCy)
     # ========================================================================
     elif st.session_state.state == ChatState.ITEM_SEARCH_METHOD:
+        logging.info("Method item_search_method initiated")
         flow_item.item_search_method()
     
     elif st.session_state.state == ChatState.SEARCH_BY_ITEM_NUMBER:
+        logging.info("Method search_by_item_number initiated")
         flow_item.search_by_item_number(item_df)
     
     elif st.session_state.state == ChatState.SEARCH_BY_CATEGORY:
+        logging.info("Method search_by_category initiated")
         flow_item.search_by_category(item_df)
     
     elif st.session_state.state == ChatState.SEARCH_BY_DESCRIPTION:
+        logging.info("Method search_by_description initiated")
         flow_item.search_by_description(item_df)
     
     
@@ -193,15 +204,19 @@ elif st.session_state.authenticated:
     # FLOW 4: STOCK (spaCy)
     # ========================================================================
     elif st.session_state.state == ChatState.STOCK_SEARCH_METHOD:
+        logging.info("Method stock_search_method initiated")
         flow_stock.stock_search_method()
     
     elif st.session_state.state == ChatState.SEARCH_STOCK_BY_ITEM:
+        logging.info("Method search_stock_by_item initiated")
         flow_stock.search_stock_by_item(stock_df)
     
     elif st.session_state.state == ChatState.SEARCH_STOCK_BY_DESC:
+        logging.info("Method search_stock_by_description initiated")
         flow_stock.search_stock_by_description(stock_df)
     
     elif st.session_state.state == ChatState.SEARCH_STOCK_BY_LOCATION:
+        logging.info("Method search_stock_by_location initiated")
         flow_stock.search_stock_by_location(stock_df)
     
     
