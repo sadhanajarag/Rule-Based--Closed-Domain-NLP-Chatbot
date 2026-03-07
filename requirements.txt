@@ -3,3 +3,7 @@ pandas>=2.0.0         # Data handling
 openpyxl>=3.1.0       # Excel files
 spacy>=3.7.0          # NLP/AI
 rapidfuzz>=3.0.0      # Fuzzy matching
+from_root
+logging
+os
+

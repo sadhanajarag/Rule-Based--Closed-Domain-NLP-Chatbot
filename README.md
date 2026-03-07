@@ -37,7 +37,7 @@ base_path = r"C:\YOUR\PATH\TO\files_csv"
 
 ### 4. Run
 ```bash
-streamlit run main.py
+streamlit run <path> main.py
 ```
 
 ---
@@ -57,7 +57,7 @@ Download spaCy model: `python -m spacy download en_core_web_sm`
 - **sourcing.csv** - (Loaded but optional)
 
 ### Excel Authentication:
-- **users.xlsx** - Username and password columns (you create this)
+- **users.xlsx** - Username and password columns (you create this locally)
 
 ---
 
